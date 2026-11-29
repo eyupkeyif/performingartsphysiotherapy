@@ -81,7 +81,10 @@ a{color:inherit}
   border-bottom:1px solid var(--line);
 }
 .top .wrap{display:flex;align-items:center;gap:24px;min-height:64px}
-.brand{text-decoration:none;display:flex;flex-direction:column;line-height:1.1}
+.brand{text-decoration:none;display:flex;align-items:center;gap:8px;line-height:1.1}
+.brand-logo{display:block;width:clamp(52px,9vw,72px);height:auto;aspect-ratio:1;flex:none;border-radius:50%}
+.brand-name{display:flex;flex-direction:column}
+@media (max-width:640px){.top .wrap{column-gap:8px}}
 .brand b{font-family:var(--display);font-weight:500;font-size:21px;letter-spacing:.01em}
 .brand span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-top:3px}
 .nav{display:flex;gap:22px;margin-left:auto}
@@ -415,15 +418,12 @@ html[lang="de"] h2, html[lang="de"] h3, html[lang="de"] .topic, html[lang="de"] 
 @media (max-width:900px){ .about{grid-template-columns:1fr} }
 .about .prose{align-content:start}
 .about-side{display:grid;gap:24px;align-content:start;min-width:0}
-.about-photos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.22fr) minmax(0,1.85fr) minmax(0,.94fr);gap:12px;margin-top:clamp(32px,4vw,48px)}
-.about-photos .ph{height:100%;border-radius:4px}
-.about-photos .ph:first-child{aspect-ratio:4/5}
-.about-photos .ph:nth-child(2){aspect-ratio:1600/901}
-.about-photos .ph:nth-child(3){aspect-ratio:1334/901}
-.about-photos .ph:nth-child(4){aspect-ratio:1050/1400}
+.about-photos{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(32px,4vw,48px)}
+.about-photos .ph{flex:var(--r) 1 calc(var(--r) * 25%);width:0;height:auto;aspect-ratio:var(--r);border-radius:4px}
 @media (max-width:700px){
-  .about-photos{display:flex;flex-wrap:wrap;gap:8px}
-  .about-photos .ph{height:112px;width:auto;flex:1 1 auto;aspect-ratio:auto !important}
+  .about-photos{gap:8px}
+  .about-photos .ph{flex-basis:calc(var(--r) * 45%)}
+  .about-photos .ph:nth-child(2){order:-1}
 }
 .cv{list-style:none;margin:0;padding:0}
 .cv li{display:grid;grid-template-columns:1fr;gap:2px;padding:16px 0;border-bottom:1px solid var(--line)}
@@ -508,9 +508,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="Aleyna Keyif">
-      <b>Aleyna Keyif</b>
-      <span data-i18n="brandSub">Fizyoterapist</span>
+    <a class="brand" href="#top" aria-label="Aleyna Keyif · Performing Arts Physiotherapy">
+      <img class="brand-logo" src="img/logo.png" width="240" height="240" alt="">
+      <div class="brand-name">
+        <b>Aleyna Keyif</b>
+        <span data-i18n="brandSub">Fizyoterapist</span>
+      </div>
     </a>
     <nav class="nav" id="nav" aria-label="Sayfalar">
       <a href="#top" data-nav="home" data-i18n="navHome">Ana Sayfa</a>
@@ -792,7 +795,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
             <p data-i18n="a3">Baps Academy Pilates sertifikası bulunan Aleyna Keyif, tüm deneyimlerini performans sanatları alanında çalışmaya yoğunlaştırdığı için sahnenin getirdiği fiziksel gereksinimleri anlama ve sanatçıların güvenli bir şekilde performans yapabilmeleri konusunda uzmandır.</p>
             <div class="stage-note">
               <span class="label" data-i18n="nowLabel">Şu anda</span>
-              <p data-i18n="a4">Eğitimine Almanya’da devam etmektedir.</p>
+              <p data-i18n="a4">Almanya’da fizyoterapi denklik eğitimine devam etmektedir.</p>
             </div>
           </div>
           <div class="about-side">
@@ -801,16 +804,18 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
             <li><span class="tag" data-i18n="cv2t">Minör · Tam burslu</span><span class="where" data-i18n="cv2w">Bilgi Üniversitesi</span><span class="what" data-i18n="cv2d">Performans ve Gösteri Sanatları – Performans Sanatları</span></li>
             <li><span class="tag" data-i18n="cv3t">Sahne · 2018</span><span class="where" data-i18n="cv3w">Zorlu Performans Sanatları Merkezi, İstanbul</span><span class="what" data-i18n="cv3d">Bilgi Müzikal topluluğu gösterileri</span></li>
             <li><span class="tag" data-i18n="cv4t">Sertifika</span><span class="where">Baps Academy</span><span class="what" data-i18n="cv4d">Pilates</span></li>
-            <li><span class="tag" data-i18n="cv6t">Devam ediyor</span><span class="where" data-i18n="cv6w">Almanya</span><span class="what" data-i18n="cv6d">Eğitimine devam ediyor</span></li>
+            <li><span class="tag" data-i18n="cv6t">Devam ediyor</span><span class="where" data-i18n="cv6w">Almanya</span><span class="what" data-i18n="cv6d">Fizyoterapi denklik eğitimi</span></li>
           </ul>
           </div>
         </div>
-        <div class="about-photos">
-              <img class="ph" src="img/photos/aleyna-portrait.jpg" width="900" height="1125" alt="Fzt. Aleyna Keyif" data-alt-en="Pt. Aleyna Keyif" loading="lazy">
-              <img class="ph" src="img/photos/aleyna-wembley.jpg" width="1600" height="901" alt="Fzt. Aleyna Keyif, OVO Arena Wembley kulisinde" data-alt-en="Pt. Aleyna Keyif backstage at OVO Arena Wembley" loading="lazy">
-              <img class="ph" src="img/photos/aleyna-backstage.jpg" width="1334" height="901" alt="Kostüm askıları arasında, kuliste iki sanatçı" data-alt-en="Two performers backstage among costume racks" loading="lazy">
-              <img class="ph" src="img/photos/aleyna-concert.jpg" width="1050" height="1400" alt="Fzt. Aleyna Keyif, ekip fizyoterapisti olarak görev aldığı Manifest konserinin kulisinde" data-alt-en="Pt. Aleyna Keyif backstage at a Manifest concert, where she worked as the team physiotherapist" loading="lazy">
-            </div>
+      </div>
+      <div class="about-photos">
+        <img class="ph" src="img/photos/aleyna-selfie.jpg" style="--r:0.934" width="1307" height="1400" alt="Fzt. Aleyna Keyif" data-alt-en="Pt. Aleyna Keyif" loading="lazy">
+        <img class="ph" src="img/photos/aleyna-wembley.jpg" style="--r:1.776" width="1600" height="901" alt="Fzt. Aleyna Keyif, OVO Arena Wembley kulisinde" data-alt-en="Pt. Aleyna Keyif backstage at OVO Arena Wembley" loading="lazy">
+        <img class="ph" src="img/photos/aleyna-concert.jpg" style="--r:0.75" width="1050" height="1400" alt="Fzt. Aleyna Keyif, ekip fizyoterapisti olarak görev aldığı Manifest konserinin kulisinde" data-alt-en="Pt. Aleyna Keyif backstage at a Manifest concert, where she worked as the team physiotherapist" loading="lazy">
+        <img class="ph" src="img/photos/aleyna-studio.jpg" style="--r:0.964" width="1349" height="1400" alt="Fzt. Aleyna Keyif, fizyoterapi ekipmanı çantalarıyla" data-alt-en="Pt. Aleyna Keyif holding physiotherapy equipment cases" loading="lazy">
+        <img class="ph" src="img/photos/aleyna-team.jpg" style="--r:1.136" width="1050" height="924" alt="Fzt. Aleyna Keyif, bir fotoğraf çekiminde sahne sanatçılarıyla birlikte" data-alt-en="Pt. Aleyna Keyif with performers at a photo shoot" loading="lazy">
+        <img class="ph" src="img/photos/aleyna-backstage.jpg" style="--r:1.481" width="1334" height="901" alt="Kostüm askıları arasında, kuliste iki sanatçı" data-alt-en="Two performers backstage among costume racks" loading="lazy">
       </div>
     </div>
   </section>
@@ -999,12 +1004,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     a2:"During those years her productions with the Bilgi Musical society were staged at Zorlu Performing Arts Center, and her first steps as a performing arts physiotherapist were taken then.",
     a3:"Holding a Baps Academy Pilates certificate and having focused all of her experience on the performing arts, she specialises in the physical demands of the stage and in helping artists perform safely.",
     nowLabel:"Now",
-    a4:"She is currently continuing her studies in Germany.",
+    a4:"She is currently completing her physiotherapy recognition (equivalence) training in Germany.",
     cv1t:"BSc · Full scholarship", cv1w:"Bilgi University", cv1d:"Physiotherapy and Rehabilitation",
     cv2t:"Minor · Full scholarship", cv2w:"Bilgi University", cv2d:"Performing and Visual Arts – Performing Arts",
     cv3t:"Stage · 2018", cv3w:"Zorlu Performing Arts Center, Istanbul", cv3d:"Bilgi Musical society productions",
     cv4t:"Certificate", cv4d:"Pilates",
-    cv6t:"Ongoing", cv6w:"Germany", cv6d:"Continuing her studies",
+    cv6t:"Ongoing", cv6w:"Germany", cv6d:"Physiotherapy recognition training",
     railEdu:"Education", eduTitle:"Education &amp; Workshops",
     eduText:"Follow along to hear about upcoming courses and scientific events.",
     eduPastK:"Past events", eduShotsK:"From our seminars", eduSampleK:"A sample from our course content", eduZoom:"Click to enlarge",
@@ -1087,12 +1092,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     a2:"In dieser Zeit wurden ihre Produktionen mit der Musicalgruppe der Bilgi-Universität im Zorlu Performing Arts Center aufgeführt; damals machte sie ihre ersten Schritte als Physiotherapeutin für darstellende Künste.",
     a3:"Mit einem Pilates-Zertifikat der Baps Academy und einer ganz auf die darstellenden Künste ausgerichteten Berufserfahrung ist sie darauf spezialisiert, die körperlichen Anforderungen der Bühne zu verstehen und Künstlern ein sicheres Auftreten zu ermöglichen.",
     nowLabel:"Aktuell",
-    a4:"Sie setzt ihre Ausbildung derzeit in Deutschland fort.",
+    a4:"Derzeit absolviert sie in Deutschland ihre Anpassungsqualifizierung zur Anerkennung als Physiotherapeutin.",
     cv1t:"Bachelor · Vollstipendium", cv1w:"Bilgi-Universität", cv1d:"Physiotherapie und Rehabilitation",
     cv2t:"Nebenfach · Vollstipendium", cv2w:"Bilgi-Universität", cv2d:"Performing and Visual Arts – Performing Arts",
     cv3t:"Bühne · 2018", cv3w:"Zorlu Performing Arts Center, Istanbul", cv3d:"Produktionen der Bilgi-Musicalgruppe",
     cv4t:"Zertifikat", cv4d:"Pilates",
-    cv6t:"Laufend", cv6w:"Deutschland", cv6d:"Setzt ihre Ausbildung fort",
+    cv6t:"Laufend", cv6w:"Deutschland", cv6d:"Anerkennung als Physiotherapeutin",
     railEdu:"Fortbildung", eduTitle:"Fortbildungen &amp; Workshops",
     eduText:"Folgen Sie uns, um über Fortbildungen und wissenschaftliche Veranstaltungen informiert zu bleiben.",
     eduPastK:"Vergangene Veranstaltungen", eduShotsK:"Eindrücke aus unseren Seminaren", eduSampleK:"Ein Beispiel aus unseren Lehrinhalten", eduZoom:"Zum Vergrößern klicken",
@@ -1117,9 +1122,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     "n-ankle-tape.jpg":"Eine Ballerina tapt hinter der Bühne ihr Sprunggelenk",
     "n-shoulder-tape.jpg":"Tape wird vor dem Schminkspiegel auf die Schulter einer Künstlerin geklebt",
     "n-singer.jpg":"Eine Sängerin singt am Mikrofon mit Orchesterbegleitung",
-    "aleyna-portrait.jpg":"Physiotherapeutin Aleyna Keyif",
     "aleyna-wembley.jpg":"Physiotherapeutin Aleyna Keyif hinter der Bühne in der OVO Arena Wembley",
     "aleyna-backstage.jpg":"Zwei Künstlerinnen hinter der Bühne zwischen Kostümständern",
+    "aleyna-selfie.jpg":"Physiotherapeutin Aleyna Keyif",
+    "aleyna-studio.jpg":"Physiotherapeutin Aleyna Keyif mit Taschen für physiotherapeutische Geräte",
+    "aleyna-team.jpg":"Physiotherapeutin Aleyna Keyif mit Künstlerinnen bei einem Fotoshooting",
     "aleyna-concert.jpg":"Physiotherapeutin Aleyna Keyif hinter der Bühne bei einem Manifest-Konzert, bei dem sie als Team-Physiotherapeutin arbeitete",
     "seminar-wide.jpg":"Physiotherapeutin Aleyna Keyif spricht bei einem Seminar zur Physiotherapie für darstellende Künste",
     "seminar-1.jpg":"Physiotherapeutin Aleyna Keyif spricht bei einem Seminar zur Physiotherapie für darstellende Künste",
