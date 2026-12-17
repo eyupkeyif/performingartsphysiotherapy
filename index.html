@@ -475,18 +475,24 @@ html[lang="de"] h2, html[lang="de"] h3, html[lang="de"] .topic, html[lang="de"] 
 .social svg{width:18px;height:18px}
 .social.big a{padding:12px 20px;font-size:16px;background:var(--ground)}
 .social.big svg{width:22px;height:22px}
-.edu-shots{margin-top:clamp(32px,4vw,48px);display:grid;gap:14px}
-.edu-shots-row{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.333fr) minmax(0,.75fr);gap:12px}
-.edu-shots .ph{height:100%;border-radius:4px}
+.edu-shots{grid-column:1/-1;margin-top:clamp(32px,4vw,48px);display:grid;gap:14px}
+.edu-shots-row{display:flex;flex-wrap:wrap;gap:12px}
+.edu-shots .ph{flex:var(--r) 1 calc(var(--r) * 21%);width:0;height:auto;aspect-ratio:var(--r);border-radius:4px}
+@media (max-width:700px){ .edu-shots-row{gap:8px} .edu-shots .ph{flex-basis:calc(var(--r) * 34%)} }
 .edu-past,.edu-sample{margin-top:clamp(32px,4vw,48px);display:grid;gap:14px}
-.edu-past-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,36px);align-items:center}
+.edu-past-row{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(20px,3vw,36px);align-items:center}
 @media (max-width:760px){ .edu-past-row{grid-template-columns:minmax(0,1fr)} }
 .edu-past .ph,.edu-sample .ph{border:1px solid var(--line);border-radius:4px}
 .events{list-style:none;margin:0;padding:0;border-top:1px solid var(--ink)}
-.events li{display:grid;gap:4px;padding:16px 0;border-bottom:1px solid var(--line)}
+.events li{display:grid;grid-template-columns:152px minmax(0,1fr);gap:18px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
 .events time{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink)}
 .events b{font-family:var(--display);font-weight:500;font-size:clamp(20px,2vw,24px);line-height:1.2}
 .events span{color:var(--muted);font-size:15px}
+.ev-text{display:grid;gap:4px;min-width:0}
+.ev-poster{display:block;line-height:0}
+.ev-poster img{display:block;width:152px;height:auto;border:1px solid var(--line);border-radius:4px;background:var(--line);transition:transform .2s}
+.ev-poster:hover img,.ev-poster:focus-visible img{transform:scale(1.03)}
+@media (max-width:480px){ .events li{grid-template-columns:104px minmax(0,1fr);gap:14px} .ev-poster img{width:104px} }
 .edu-zoom{display:block;max-width:900px;cursor:zoom-in}
 .edu-hint{font-size:13.5px;color:var(--muted)}
 .soon .social{margin-top:4px;justify-self:stretch}
@@ -848,22 +854,28 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
         </div>
         <div class="edu-past">
           <span class="label" data-i18n="eduPastK">Geçmiş eğitimler</span>
-          <div class="edu-past-row">
-            <img class="ph" style="aspect-ratio:1440/790" src="img/photos/edu-cover.jpg" width="1440" height="790" alt="Fzt. Aleyna Keyif’in “Performans Sanatları Fizyoterapisi” sunumunun kapak sayfası" data-alt-en="Title slide of the “Performing Arts Physiotherapy” presentation by Pt. Aleyna Keyif" loading="lazy">
-            <ol class="events">
-              <li><time datetime="2026-11-04" data-i18n="ev1d">04 Kasım 2026</time><b data-i18n="ev1t">Performans Sanatlarında Fizyoterapi ve Rehabilitasyon</b><span data-i18n="ev1p">Atlas Üniversitesi</span></li>
-              <li><time datetime="2026-04-26" data-i18n="ev2d">26 Nisan 2026</time><b data-i18n="ev2t">Performans Sanatlarında Fizyoterapi Semineri: Sahne Arkasındaki Bilim</b><span data-i18n="ev2p">Bilgi Üniversitesi</span></li>
+          <ol class="events">
+              <li><a class="ev-poster" href="img/photos/acibadem-poster.jpg" target="_blank" rel="noopener"><img src="img/photos/acibadem-poster.jpg" width="847" height="1200" alt="Acıbadem Üniversitesi “Performans Sanatlarında Fizyoterapi” etkinliğinin afişi" data-alt-en="Poster for “Physiotherapy in the Performing Arts” at Acıbadem University" loading="lazy"></a><div class="ev-text"><time datetime="2026-12-08" data-i18n="ev6d">08 Aralık 2026</time><b data-i18n="ev6t">Performans Sanatlarında Fizyoterapi</b><span data-i18n="ev6p">Acıbadem Üniversitesi</span></div></li>
+              <li><a class="ev-poster" href="img/photos/deu-poster.jpg" target="_blank" rel="noopener"><img src="img/photos/deu-poster.jpg" width="959" height="1200" alt="Dokuz Eylül Üniversitesi “Performans Sanatlarında Fizyoterapi ve Almanya’da Fizyoterapist Olmak” etkinliğinin afişi" data-alt-en="Poster for “Physiotherapy in the Performing Arts and Becoming a Physiotherapist in Germany” at Dokuz Eylül University" loading="lazy"></a><div class="ev-text"><time datetime="2026-12-07" data-i18n="ev5d">07 Aralık 2026</time><b data-i18n="ev5t">Performans Sanatlarında Fizyoterapi ve Almanya’da Fizyoterapist Olmak</b><span data-i18n="ev5p">Dokuz Eylül Üniversitesi · Online</span></div></li>
+              <li><a class="ev-poster" href="img/photos/mudanya-poster.jpg" target="_blank" rel="noopener"><img src="img/photos/mudanya-poster.jpg" width="793" height="1200" alt="Mudanya Üniversitesi “Perdenin Ardındaki Güç” etkinliğinin afişi" data-alt-en="Poster for “The Strength Behind the Curtain” at Mudanya University" loading="lazy"></a><div class="ev-text"><time datetime="2026-12-04" data-i18n="ev4d">04 Aralık 2026</time><b data-i18n="ev4t">Perdenin Ardındaki Güç</b><span data-i18n="ev4p">Mudanya Üniversitesi</span></div></li>
+              <li><a class="ev-poster" href="img/photos/kent-poster.jpg" target="_blank" rel="noopener"><img src="img/photos/kent-poster.jpg" width="1120" height="1400" alt="İstanbul Kent Üniversitesi’ndeki “Rehabilitasyonda Avrupa Perspektifi” etkinliğinin afişi" data-alt-en="Poster for “The European Perspective in Rehabilitation” at Istanbul Kent University" loading="lazy"></a><div class="ev-text"><time datetime="2026-12-02" data-i18n="ev3d">02 Aralık 2026</time><b data-i18n="ev3t">Rehabilitasyonda Avrupa Perspektifi</b><span data-i18n="ev3p">İstanbul Kent Üniversitesi</span></div></li>
+              <li><a class="ev-poster" href="img/photos/atlas-poster-full.jpg" target="_blank" rel="noopener"><img src="img/photos/atlas-poster.jpg" width="886" height="1108" alt="Atlas Üniversitesi “Performans Sanatlarında Fizyoterapi ve Rehabilitasyon” etkinliğinin afişi" data-alt-en="Poster for “Physiotherapy and Rehabilitation in the Performing Arts” at Atlas University" loading="lazy"></a><div class="ev-text"><time datetime="2026-11-04" data-i18n="ev1d">04 Kasım 2026</time><b data-i18n="ev1t">Performans Sanatlarında Fizyoterapi ve Rehabilitasyon</b><span data-i18n="ev1p">Atlas Üniversitesi</span></div></li>
+              <li><a class="ev-poster" href="img/photos/bilgi-poster.jpg" target="_blank" rel="noopener"><img src="img/photos/bilgi-poster.jpg" width="1120" height="1400" alt="Bilgi Üniversitesi “Performans Sanatlarında Fizyoterapi: Sahne Arkasındaki Bilim” seminerinin afişi" data-alt-en="Poster for “Physiotherapy in the Performing Arts: The Science Behind the Stage” at Bilgi University" loading="lazy"></a><div class="ev-text"><time datetime="2026-04-27" data-i18n="ev2d">27 Nisan 2026</time><b data-i18n="ev2t">Performans Sanatlarında Fizyoterapi Semineri: Sahne Arkasındaki Bilim</b><span data-i18n="ev2p">Bilgi Üniversitesi</span></div></li>
             </ol>
-          </div>
         </div>
-        <div class="edu-shots">
+      </div>
+      <div class="edu-shots">
           <span class="label" data-i18n="eduShotsK">Seminerlerden kareler</span>
           <div class="edu-shots-row">
-            <img class="ph" style="aspect-ratio:1050/1400" src="img/photos/seminar-1.jpg" width="1050" height="1400" alt="Fzt. Aleyna Keyif, “Performans Sanatları Fizyoterapisi” seminerinde konuşurken" data-alt-en="Pt. Aleyna Keyif speaking at a “Performing Arts Physiotherapy” seminar" loading="lazy">
-            <img class="ph" style="aspect-ratio:1400/1050" src="img/photos/seminar-2.jpg" width="1400" height="1050" alt="Fzt. Aleyna Keyif, “Performans Sanatları Fizyoterapisi” seminerinde konuşurken" data-alt-en="Pt. Aleyna Keyif speaking at a “Performing Arts Physiotherapy” seminar" loading="lazy">
-            <img class="ph" style="aspect-ratio:1050/1400" src="img/photos/seminar-3.jpg" width="1050" height="1400" alt="Fzt. Aleyna Keyif, “Performans Sanatları Fizyoterapisi” seminerinde konuşurken" data-alt-en="Pt. Aleyna Keyif speaking at a “Performing Arts Physiotherapy” seminar" loading="lazy">
+            <img class="ph" style="--r:1.823" src="img/photos/edu-cover.jpg" width="1440" height="790" alt="Fzt. Aleyna Keyif’in “Performans Sanatları Fizyoterapisi” sunumunun kapak sayfası" data-alt-en="Title slide of the “Performing Arts Physiotherapy” presentation by Pt. Aleyna Keyif" loading="lazy">
+            <img class="ph" style="--r:0.75" src="img/photos/seminar-1.jpg" width="1050" height="1400" alt="Fzt. Aleyna Keyif, “Performans Sanatları Fizyoterapisi” seminerinde konuşurken" data-alt-en="Pt. Aleyna Keyif speaking at a “Performing Arts Physiotherapy” seminar" loading="lazy">
+            <img class="ph" style="--r:0.75" src="img/photos/seminar-4.jpg" width="900" height="1200" alt="Fzt. Aleyna Keyif, seminer sonrası teşekkür belgesini alırken" data-alt-en="Pt. Aleyna Keyif receiving a certificate of appreciation after a seminar" loading="lazy">
+            <img class="ph" style="--r:0.75" src="img/photos/seminar-3.jpg" width="1050" height="1400" alt="Fzt. Aleyna Keyif, “Performans Sanatları Fizyoterapisi” seminerinde konuşurken" data-alt-en="Pt. Aleyna Keyif speaking at a “Performing Arts Physiotherapy” seminar" loading="lazy">
+            <img class="ph" style="--r:1.509" src="img/photos/kent-talk.jpg" width="1600" height="1060" alt="Fzt. Aleyna Keyif, İstanbul Kent Üniversitesi’ndeki “Rehabilitasyonda Avrupa Perspektifi” konuşmasında" data-alt-en="Pt. Aleyna Keyif speaking at “The European Perspective in Rehabilitation” at Istanbul Kent University" loading="lazy">
+            <img class="ph" style="--r:1.333" src="img/photos/seminar-2.jpg" width="1400" height="1050" alt="Fzt. Aleyna Keyif, “Performans Sanatları Fizyoterapisi” seminerinde konuşurken" data-alt-en="Pt. Aleyna Keyif speaking at a “Performing Arts Physiotherapy” seminar" loading="lazy">
+            <img class="ph" style="--r:0.75" src="img/photos/seminar-5.jpg" width="900" height="1200" alt="Fzt. Aleyna Keyif, sahnede mikrofonla konuşurken" data-alt-en="Pt. Aleyna Keyif speaking on stage with a microphone" loading="lazy">
+            <img class="ph" style="--r:0.75" src="img/photos/seminar-6.jpg" width="900" height="1200" alt="Fzt. Aleyna Keyif, seminerde öğrencilerle birlikte" data-alt-en="Pt. Aleyna Keyif with students at a seminar" loading="lazy">
           </div>
-        </div>
       </div>
     </div>
   </section>
@@ -1013,8 +1025,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     railEdu:"Education", eduTitle:"Education &amp; Workshops",
     eduText:"Follow along to hear about upcoming courses and scientific events.",
     eduPastK:"Past events", eduShotsK:"From our seminars", eduSampleK:"A sample from our course content", eduZoom:"Click to enlarge",
+    ev6d:"8 December 2026", ev6t:"Physiotherapy in the Performing Arts", ev6p:"Acıbadem University",
+    ev5d:"7 December 2026", ev5t:"Physiotherapy in the Performing Arts and Becoming a Physiotherapist in Germany", ev5p:"Dokuz Eylül University · Online",
+    ev4d:"4 December 2026", ev4t:"The Strength Behind the Curtain", ev4p:"Mudanya University",
+    ev3d:"2 December 2026", ev3t:"The European Perspective in Rehabilitation", ev3p:"Istanbul Kent University",
     ev1d:"4 November 2026", ev1t:"Physiotherapy and Rehabilitation in the Performing Arts", ev1p:"Atlas University",
-    ev2d:"26 April 2026", ev2t:"Physiotherapy in the Performing Arts Seminar: The Science Behind the Stage", ev2p:"Bilgi University", eduPill:"Coming soon",
+    ev2d:"27 April 2026", ev2t:"Physiotherapy in the Performing Arts Seminar: The Science Behind the Stage", ev2p:"Bilgi University", eduPill:"Coming soon",
     railContact:"Contact",
     contactTitle:"Get in <em>touch</em>",
     contactText:"All enquiries are handled by email. Choose your topic and your email opens with the subject line ready.",
@@ -1101,8 +1117,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     railEdu:"Fortbildung", eduTitle:"Fortbildungen &amp; Workshops",
     eduText:"Folgen Sie uns, um über Fortbildungen und wissenschaftliche Veranstaltungen informiert zu bleiben.",
     eduPastK:"Vergangene Veranstaltungen", eduShotsK:"Eindrücke aus unseren Seminaren", eduSampleK:"Ein Beispiel aus unseren Lehrinhalten", eduZoom:"Zum Vergrößern klicken",
+    ev6d:"8. Dezember 2026", ev6t:"Physiotherapie in den darstellenden Künsten", ev6p:"Acıbadem-Universität",
+    ev5d:"7. Dezember 2026", ev5t:"Physiotherapie in den darstellenden Künsten und Physiotherapeutin werden in Deutschland", ev5p:"Dokuz-Eylül-Universität · Online",
+    ev4d:"4. Dezember 2026", ev4t:"Die Kraft hinter dem Vorhang", ev4p:"Mudanya-Universität",
+    ev3d:"2. Dezember 2026", ev3t:"Die europäische Perspektive in der Rehabilitation", ev3p:"Istanbul-Kent-Universität",
     ev1d:"4. November 2026", ev1t:"Physiotherapie und Rehabilitation in den darstellenden Künsten", ev1p:"Atlas-Universität",
-    ev2d:"26. April 2026", ev2t:"Seminar Physiotherapie in den darstellenden Künsten: Die Wissenschaft hinter der Bühne", ev2p:"Bilgi-Universität", eduPill:"Demnächst",
+    ev2d:"27. April 2026", ev2t:"Seminar Physiotherapie in den darstellenden Künsten: Die Wissenschaft hinter der Bühne", ev2p:"Bilgi-Universität", eduPill:"Demnächst",
     railContact:"Kontakt",
     contactTitle:"Schreiben Sie <em>uns</em>",
     contactText:"Alle Anfragen laufen per E-Mail. Wählen Sie Ihr Thema – Ihre E-Mail öffnet sich mit fertigem Betreff.",
@@ -1129,9 +1149,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-ite
     "aleyna-team.jpg":"Physiotherapeutin Aleyna Keyif mit Künstlerinnen bei einem Fotoshooting",
     "aleyna-concert.jpg":"Physiotherapeutin Aleyna Keyif hinter der Bühne bei einem Manifest-Konzert, bei dem sie als Team-Physiotherapeutin arbeitete",
     "seminar-wide.jpg":"Physiotherapeutin Aleyna Keyif spricht bei einem Seminar zur Physiotherapie für darstellende Künste",
+    "acibadem-poster.jpg":"Plakat zu „Physiotherapie in den darstellenden Künsten“ an der Acıbadem-Universität",
+    "deu-poster.jpg":"Plakat zu „Physiotherapie in den darstellenden Künsten und Physiotherapeutin werden in Deutschland“ an der Dokuz-Eylül-Universität",
+    "mudanya-poster.jpg":"Plakat zu „Die Kraft hinter dem Vorhang“ an der Mudanya-Universität",
+    "atlas-poster.jpg":"Plakat zu „Physiotherapie und Rehabilitation in den darstellenden Künsten“ an der Atlas-Universität",
+    "bilgi-poster.jpg":"Plakat zum Seminar „Physiotherapie in den darstellenden Künsten: Die Wissenschaft hinter der Bühne“ an der Bilgi-Universität",
+    "kent-poster.jpg":"Plakat zu „Die europäische Perspektive in der Rehabilitation“ an der Istanbul-Kent-Universität",
+    "kent-talk.jpg":"Physiotherapeutin Aleyna Keyif spricht bei „Die europäische Perspektive in der Rehabilitation“ an der Istanbul-Kent-Universität",
     "seminar-1.jpg":"Physiotherapeutin Aleyna Keyif spricht bei einem Seminar zur Physiotherapie für darstellende Künste",
     "seminar-2.jpg":"Physiotherapeutin Aleyna Keyif spricht bei einem Seminar zur Physiotherapie für darstellende Künste",
     "seminar-3.jpg":"Physiotherapeutin Aleyna Keyif spricht bei einem Seminar zur Physiotherapie für darstellende Künste",
+    "seminar-4.jpg":"Physiotherapeutin Aleyna Keyif erhält nach einem Seminar eine Dankesurkunde",
+    "seminar-5.jpg":"Physiotherapeutin Aleyna Keyif spricht auf der Bühne mit Mikrofon",
+    "seminar-6.jpg":"Physiotherapeutin Aleyna Keyif mit Studierenden bei einem Seminar",
     "n-folk.jpg":"Ein Volkstanzensemble in traditioneller Tracht auf der Bühne",
     "edu-cover.jpg":"Titelfolie der Präsentation „Physiotherapie für darstellende Künste“ von Physiotherapeutin Aleyna Keyif",
     "edu-squat.jpg":"Infografik: das Squat-Muster (Plié-Grundlage) in Ballett, Volkstanz, Flamenco und Tango",
